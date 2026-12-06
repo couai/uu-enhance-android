@@ -30,6 +30,7 @@ final class Engine {
         if (!STARTED.compareAndSet(false, true)) {
             return;
         }
+        StartupNotice.install(mod);
         Thread t = new Thread(() -> {
             try {
                 run(mod, cl, ai);
